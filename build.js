@@ -6,6 +6,7 @@ fs.mkdirSync("dist", { recursive: true });
 
 const html = fs.readFileSync("src/index.html", "utf8").replaceAll('"../', '"./');
 fs.writeFileSync("dist/index.html", html);
+fs.copyFileSync("src/script.js", "dist/script.js");
 
 fs.cpSync("img", "dist/img", { recursive: true });
 fs.copyFileSync("favicon.png", "dist/favicon.png");

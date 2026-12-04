@@ -2,8 +2,137 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    html {
+        scrollbar-color: theme(colors.verde.700) theme(colors.verde.950);
+    }
+}
+
 @layer components {
     .neon {
         @apply rounded-full border border-verde-200 bg-gradient-to-b from-verde-200 to-verde-400 text-verde-900;
+    }
+
+    /* Botão principal: sobe, brilha e passa um reflexo no hover */
+    .btn {
+        @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-verde-400 px-5 py-2.5 font-medium text-verde-900 transition duration-300 ease-suave hover:-translate-y-0.5 hover:bg-verde-300 hover:shadow-glow active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-200 focus-visible:ring-offset-2 focus-visible:ring-offset-verde-900;
+    }
+    .btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+        translate: -100% 0;
+        transition: translate 0.8s cubic-bezier(.16, 1, .3, 1);
+    }
+    .btn:hover::after {
+        translate: 100% 0;
+    }
+
+    /* Links do menu: sublinhado que cresce da esquerda e marca a seção atual */
+    .nav-link {
+        @apply relative block p-4 transition-colors duration-300 max-lg:hover:bg-white/10 lg:px-0 lg:py-2 lg:hover:text-verde-300;
+    }
+    .nav-link::after {
+        @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-verde-400 transition-transform duration-300 ease-suave content-[''] max-lg:hidden;
+    }
+    .nav-link:hover::after,
+    .nav-link[aria-current]::after {
+        @apply scale-x-100;
+    }
+    .nav-link[aria-current] {
+        @apply text-verde-300;
+    }
+
+    /* Campos do formulário */
+    .campo {
+        @apply w-full rounded-lg border-2 border-verde-800 bg-verde-800 p-3 text-white transition duration-300 placeholder:text-white/30 hover:border-verde-700 focus:border-verde-400 focus:bg-verde-950/40 focus:outline-none focus:ring-4 focus:ring-verde-400/15;
+    }
+
+    /* Luz que segue o mouse dentro do card (posição vem do script) */
+    .spotlight::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.5s;
+        background: radial-gradient(380px circle at var(--x, 50%) var(--y, 0%), rgb(23 232 128 / 0.16), transparent 60%);
+    }
+    .spotlight:hover::before {
+        opacity: 1;
+    }
+
+    /* Vaga-lumes do hero, estrelas e meteoros dos eventos (criados pelo script) */
+    .particula {
+        position: absolute;
+        pointer-events: none;
+        border-radius: 9999px;
+        opacity: 0;
+    }
+    .vagalume {
+        width: 4px;
+        height: 4px;
+        background: theme(colors.verde.200);
+        box-shadow: 0 0 10px 3px rgb(172 239 117 / 0.6);
+        animation:
+            voo var(--dur) ease-in-out var(--atraso) infinite alternate,
+            brilho var(--pisca) ease-in-out var(--atraso) infinite;
+    }
+    .estrela {
+        width: var(--tam);
+        height: var(--tam);
+        background: #fff;
+        animation: brilho var(--pisca) ease-in-out var(--atraso) infinite;
+    }
+    .meteoro {
+        width: 140px;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #fff);
+        rotate: 153deg;
+        animation: meteoro var(--dur) linear var(--atraso) infinite;
+    }
+
+    /* Textura de grão bem sutil por cima de tudo */
+    .grao {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        pointer-events: none;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+}
+
+@keyframes voo {
+    from { translate: 0 0; }
+    to { translate: var(--dx) var(--dy); }
+}
+@keyframes brilho {
+    0%, 100% { opacity: 0; }
+    50% { opacity: var(--max, 1); }
+}
+@keyframes meteoro {
+    0% { translate: 0 0; opacity: 0; }
+    2% { opacity: 1; }
+    10% { translate: -480px 245px; opacity: 0; }
+    100% { translate: -480px 245px; opacity: 0; }
+}
+
+/* Revelação ao rolar: o script tira o atributo e anima a entrada.
+   A classe .revelar só existe com JS ativo e sem "reduzir movimento". */
+.revelar [data-reveal],
+.revelar [data-split]:not(.dividido) {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .particula {
+        display: none;
+    }
+    .btn::after {
+        display: none;
     }
 }

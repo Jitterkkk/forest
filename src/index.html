@@ -1,9 +1,14 @@
 <!doctype html>
-<!-- $ npx tailwindcss -i ./src/input.css -o ./src/output.css --watch -->
-<html lang="pt-br" class="scroll-smooth">
+<!-- Para editar: npm run dev (gera o src/output.css enquanto você mexe) -->
+<html lang="pt-br" class="scroll-pt-24 motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Forest: cabanas, casas na árvore e refúgios para alugar no meio da floresta."
+    />
+    <meta name="theme-color" content="#16281F" />
     <link rel="icon" href="../favicon.png" type="image/png" />
     <link rel="stylesheet" href="./output.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,92 +18,115 @@
       rel="stylesheet"
     />
     <title>Forest</title>
+    <script>
+      // Esconde os blocos que aparecem ao rolar (só com JS e sem "reduzir movimento").
+      // Se o script.js não rodar, mostra tudo quando a página terminar de carregar.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("revelar");
+        addEventListener("load", () => {
+          if (!document.documentElement.dataset.pronto) {
+            document.documentElement.classList.remove("revelar");
+          }
+        });
+      }
+    </script>
+    <script src="./script.js" defer></script>
   </head>
-  <body class="bg-verde-800 font-sans">
-    <div class="container mt-4 flex justify-center md:justify-start">
+  <body
+    class="bg-verde-800 font-sans antialiased selection:bg-verde-400 selection:text-verde-900"
+  >
+    <div
+      id="progresso"
+      class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-gradient-to-r from-verde-200 to-verde-400 shadow-glow"
+      style="transform: scaleX(0)"
+      aria-hidden="true"
+    ></div>
+    <div class="grao" aria-hidden="true"></div>
+
+    <div
+      class="container mt-4 flex justify-center md:justify-start motion-safe:animate-fadeIn motion-safe:opacity-0"
+    >
       <div class="inline-flex items-center rounded-md bg-verde-900">
-        <span class="neon size-2 block relative -left-1"> </span>
-        <div class="flex text-verde-300 rounded-full relative -left-2">
+        <span class="relative -left-1 flex size-2">
+          <span
+            class="absolute inline-flex size-full rounded-full bg-verde-300 opacity-75 motion-safe:animate-ping"
+          ></span>
+          <span class="neon relative block size-2"></span>
+        </span>
+        <div class="relative -left-2 flex rounded-full text-verde-300">
           <div class="px-4 py-2 capitalize" id="dia"></div>
-          <div class="px-4 py-2" id="temperatura">25°</div>
+          <div class="px-4 py-2 tabular-nums" id="temperatura">25°</div>
           <div class="px-4 py-2" id="tempo">🌤️</div>
         </div>
       </div>
     </div>
 
-    <header class="container flex items-center justify-between gap-8 py-8">
-      <a href="./">
-        <img src="../img/forest.svg" alt="Forest" />
-      </a>
-      <nav
-        id="mobile-menu"
-        class="hidden items-center lg:block z-40 max-lg:fixed max-lg:w-full max-lg:inset-0"
+    <div id="topo" class="group/topo sticky top-0 z-40">
+      <div
+        class="absolute inset-0 -z-10 border-b border-white/5 bg-verde-900/70 opacity-0 backdrop-blur-lg transition-opacity duration-500 group-data-[scrolled=true]/topo:opacity-100"
+        aria-hidden="true"
+      ></div>
+      <header
+        class="container flex items-center justify-between gap-8 py-4 sm:py-6"
       >
-        <div
-          class="fixed lg:hidden inset-0 bg-verde-950/40 backdrop-blur-md"
-        ></div>
-        <ul
-          class="text-white max-lg:p-8 max-lg:w-full max-lg:divide-y-2 max-lg:divide-white/10 max-lg:z-50 max-lg:absolute text-2xl lg:text-xl lg:flex lg:flex-wrap lg:gap-8"
+        <a href="./" class="transition-opacity hover:opacity-80">
+          <img src="../img/forest.svg" alt="Forest" />
+        </a>
+        <nav
+          id="mobile-menu"
+          class="hidden items-center lg:block z-40 max-lg:fixed max-lg:w-full max-lg:inset-0"
         >
-          <li class="animate-slideIn opacity-0 animate-1">
-            <a
-              class="p-4 lg:px-0 lg:py-2 block max-lg:hover:bg-white/10 lg:hover:underline lg:hover:underline-offset-8"
-              href="#acomodacoes"
-              >Acomodações</a
-            >
-          </li>
-          <li class="animate-slideIn opacity-0 animate-2">
-            <a
-              class="p-4 lg:px-0 lg:py-2 block max-lg:hover:bg-white/10 lg:hover:underline lg:hover:underline-offset-8"
-              href="#eventos"
-              >Eventos</a
-            >
-          </li>
-          <li class="animate-slideIn opacity-0 animate-3">
-            <a
-              class="p-4 lg:px-0 lg:py-2 block max-lg:hover:bg-white/10 lg:hover:underline lg:hover:underline-offset-8"
-              href="#experiencias"
-              >Experiências</a
-            >
-          </li>
-          <li class="animate-slideIn opacity-0 animate-4">
-            <a
-              class="p-4 lg:px-0 lg:py-2 block max-lg:hover:bg-white/10 lg:hover:underline lg:hover:underline-offset-8"
-              href="#contato"
-              >Contato</a
-            >
-          </li>
-        </ul>
-      </nav>
+          <div
+            class="fixed lg:hidden inset-0 bg-verde-950/40 backdrop-blur-md"
+          ></div>
+          <ul
+            class="text-white max-lg:p-8 max-lg:w-full max-lg:divide-y-2 max-lg:divide-white/10 max-lg:z-50 max-lg:absolute text-2xl lg:text-xl lg:flex lg:flex-wrap lg:gap-8"
+          >
+            <li class="animate-slideIn opacity-0 animate-1">
+              <a class="nav-link" href="#acomodacoes">Acomodações</a>
+            </li>
+            <li class="animate-slideIn opacity-0 animate-2">
+              <a class="nav-link" href="#eventos">Eventos</a>
+            </li>
+            <li class="animate-slideIn opacity-0 animate-3">
+              <a class="nav-link" href="#experiencias">Experiências</a>
+            </li>
+            <li class="animate-slideIn opacity-0 animate-4">
+              <a class="nav-link" href="#contato">Contato</a>
+            </li>
+          </ul>
+        </nav>
 
-      <button
-        id="mobile-button"
-        class="flex items-center gap-3 bg-verde-400 text-verde-900 py-2 px-4 rounded-full lg:hidden"
-      >
-        Menu
-        <span
-          class="h-3 w-4 flex flex-col justify-between *:h-0.5 *:rounded-md *:bg-verde-800"
+        <button
+          id="mobile-button"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          class="flex items-center gap-3 rounded-full bg-verde-400 px-4 py-2 text-verde-900 transition duration-300 hover:bg-verde-300 hover:shadow-glow lg:hidden"
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
-    </header>
+          Menu
+          <span
+            class="h-3 w-4 flex flex-col justify-between *:h-0.5 *:rounded-md *:bg-verde-800"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </header>
+    </div>
 
     <main class="container">
-      <div
-        class="text-white px-8 pb-8 pt-64 bg-gradient-to-t from-verde-950/80 relative rounded-2xl overflow-hidden max-sm:px-4 max-sm:pt-12"
+      <section
+        id="hero"
+        class="relative isolate flex min-h-[32rem] flex-col justify-end overflow-hidden rounded-3xl px-4 pb-8 pt-24 text-white sm:min-h-[calc(100svh-10rem)] sm:px-8 sm:pt-40"
       >
-        <!-- <img
-          class="absolute inset-0 size-full object-cover -z-10"
-          src="../img/floresta.jpg"
-          alt=""
-        /> -->
         <video
           id="video"
-          class="absolute inset-0 size-full object-cover -z-10 animate-fadeIn"
+          class="absolute inset-0 -z-20 size-full scale-110 object-cover motion-safe:animate-fadeInLento motion-safe:opacity-0"
           src="../img/video_chuva.mp4"
+          data-sol="../img/video_sol.mp4"
+          data-chuva="../img/video_chuva.mp4"
+          poster="../img/floresta.jpg"
           muted
           autoplay
           playsinline
@@ -106,306 +134,480 @@
           width="1280"
           height="720"
         ></video>
+        <div
+          class="absolute inset-0 -z-10 bg-gradient-to-t from-verde-950/90 via-verde-950/25 to-verde-950/10"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgb(3_5_4/0.45))]"
+          aria-hidden="true"
+        ></div>
+        <div
+          id="vagalumes"
+          class="pointer-events-none absolute inset-0 -z-10"
+          aria-hidden="true"
+        ></div>
 
         <div
-          class="bg-verde-950/60 rounded-xl flex flex-col items-start gap-2 p-4 mb-8 sm:gap-8 sm:items-center sm:py-1 sm:pl-4 sm:pr-1 sm:bg-verde-950 sm:rounded-full sm:inline-flex sm:flex-row"
+          class="mb-8 flex flex-col items-start gap-3 rounded-xl border border-white/10 bg-verde-950/50 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:gap-6 sm:self-start sm:rounded-full sm:py-1 sm:pl-5 sm:pr-1 motion-safe:animate-fadeUp motion-safe:opacity-0"
+          style="animation-delay: 100ms"
         >
           vagas para dezembro abertas
-          <a
-            class="bg-verde-400 text-verde-900 py-2 px-4 inline-block rounded-full"
-            href=""
-            >Reserve Hoje</a
-          >
+          <a class="btn group" href="#contato">
+            Reserve Hoje
+            <svg
+              class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
         </div>
 
         <h1
-          class="mb-8 font-serif text-balance max-w-screen-sm text-4xl sm:text-5xl sm:mb-20"
+          data-split
+          class="mb-8 max-w-screen-md text-balance font-serif text-5xl leading-[1.05] sm:mb-16 sm:text-6xl lg:text-7xl"
         >
-          Venha Experimentar a Vida na Floresta
+          Venha Experimentar a Vida na <em class="text-verde-200">Floresta</em>
         </h1>
-        <div class="sm:flex justify-between text-sm items-end">
+
+        <div
+          class="items-end justify-between text-sm sm:flex motion-safe:animate-fadeUp motion-safe:opacity-0"
+          style="animation-delay: 900ms"
+        >
           <p class="max-sm:mb-4">
             Melhores locais para se visitar
             <a
-              class="underline decoration-2 underline-offset-4 hover:no-underline"
+              class="underline decoration-verde-400 decoration-2 underline-offset-4 hover:no-underline"
               href="./"
               >2026</a
             >
           </p>
           <div>
-            <p class="uppercase mb-2">Recomendado por</p>
+            <p class="mb-2 text-xs uppercase tracking-widest text-white/70">
+              Recomendado por
+            </p>
             <p class="flex items-center gap-4">
               <img
                 class="w-28"
                 src="../img/parceiros/wildbeast.svg"
                 alt="Wildbeast"
               />
-              <span>|</span>
+              <span class="text-white/40">|</span>
               Revista Nacional
             </p>
           </div>
         </div>
-      </div>
+
+        <a
+          href="#acomodacoes"
+          aria-label="Rolar até as acomodações"
+          class="absolute bottom-8 left-1/2 hidden h-10 w-6 -translate-x-1/2 justify-center rounded-full border-2 border-white/40 pt-2 transition-colors hover:border-verde-300 lg:flex"
+        >
+          <span
+            class="block h-2 w-0.5 rounded-full bg-white motion-safe:animate-rolar"
+          ></span>
+        </a>
+      </section>
     </main>
 
     <!-- acomodações  -->
     <section
       id="acomodacoes"
-      class="container grid lg:grid-cols-[2fr_3fr] gap-8 pt-16 mb-12 sm:mb-16"
+      class="container mb-12 grid gap-8 pt-16 sm:mb-16 lg:grid-cols-[2fr_3fr]"
     >
       <div
-        class="content-end bg-[url('../img/padrao.svg')] bg-no-repeat bg-contain bg-left-bottom"
+        class="content-end bg-[url('../img/padrao.svg')] bg-contain bg-left-bottom bg-no-repeat"
       >
-        <h2 class="text-white mb-8 text-4xl font-serif lg:text-5xl">
-          Refúgio Natural
+        <p
+          class="mb-4 text-sm uppercase tracking-widest text-verde-200"
+          data-reveal
+        >
+          Acomodações
+        </p>
+        <h2 class="mb-8 font-serif text-4xl text-white lg:text-5xl" data-reveal>
+          Refúgio <em class="text-verde-300">Natural</em>
         </h2>
         <ul
           class="grid gap-8 text-gray-200 *:flex *:items-center *:gap-4 sm:text-xl"
+          data-stagger
         >
-          <li>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span>Experimente
-            a natureza de perto
+          <li class="group/item cursor-default transition-colors hover:text-white">
+            <span
+              class="inline-block h-0.5 w-6 shrink-0 bg-verde-400 transition-all duration-300 ease-suave group-hover/item:w-10"
+            ></span
+            >Experimente a natureza de perto
           </li>
-          <li>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span>Conecte-se
-            com a natureza
+          <li class="group/item cursor-default transition-colors hover:text-white">
+            <span
+              class="inline-block h-0.5 w-6 shrink-0 bg-verde-400 transition-all duration-300 ease-suave group-hover/item:w-10"
+            ></span
+            >Conecte-se com a natureza
           </li>
-          <li>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span
+          <li class="group/item cursor-default transition-colors hover:text-white">
+            <span
+              class="inline-block h-0.5 w-6 shrink-0 bg-verde-400 transition-all duration-300 ease-suave group-hover/item:w-10"
+            ></span
             >Desconecte-se do digital
           </li>
-          <li>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span>Observe a
-            vida selvagem
+          <li class="group/item cursor-default transition-colors hover:text-white">
+            <span
+              class="inline-block h-0.5 w-6 shrink-0 bg-verde-400 transition-all duration-300 ease-suave group-hover/item:w-10"
+            ></span
+            >Observe a vida selvagem
           </li>
-          <li>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span>Escolha a
-            sua cabine preferida
+          <li class="group/item cursor-default transition-colors hover:text-white">
+            <span
+              class="inline-block h-0.5 w-6 shrink-0 bg-verde-400 transition-all duration-300 ease-suave group-hover/item:w-10"
+            ></span
+            >Escolha a sua cabine preferida
           </li>
         </ul>
       </div>
 
-      <div class="grid grid-cols-[2fr_1fr] gap-4 sm:gap-8">
-        <div class="col-span-full grid *:col-start-1 *:row-start-1">
+      <div class="grid grid-cols-[2fr_1fr] gap-4 sm:gap-8" data-stagger>
+        <a
+          href="#contato"
+          class="group relative col-span-full block overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-400"
+          data-reveal="clip"
+        >
           <img
-            class="h-52 w-full object-cover rounded-xl"
+            class="h-52 w-full object-cover transition duration-700 ease-suave group-hover:scale-105 sm:h-60"
             src="../img/casa1.jpg"
-            alt="Casa 1"
+            alt="Cabine Ruby"
           />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-verde-950/80 via-verde-950/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          ></div>
           <span
-            class="m-2 self-start justify-self-end uppercase text-white rounded-full bg-verde-950/60 px-4 py-2 text-sm/none"
+            class="absolute right-2 top-2 rounded-full border border-white/10 bg-verde-950/50 px-4 py-2 text-sm/none uppercase tracking-wider text-white backdrop-blur-md"
             >Ruby</span
           >
-        </div>
-
-        <div class="grid *:col-start-1 *:row-start-1">
-          <img
-            class="size-full object-cover rounded-xl"
-            src="../img/casa2.jpg"
-            alt="Casa 2"
-          />
           <span
-            class="m-2 self-start justify-self-end uppercase text-white rounded-full bg-verde-950/60 px-4 py-2 text-sm/none"
+            class="absolute bottom-4 left-4 flex translate-y-3 items-center gap-2 text-white opacity-0 transition duration-500 ease-suave group-hover:translate-y-0 group-hover:opacity-100"
+          >
+            Reservar cabine
+            <svg
+              class="size-4 text-verde-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+
+        <a
+          href="#contato"
+          class="group relative block overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-400"
+          data-reveal="clip"
+        >
+          <img
+            class="h-64 w-full object-cover transition duration-700 ease-suave group-hover:scale-105 sm:h-[26rem]"
+            src="../img/casa2.jpg"
+            alt="Cabine Emerald"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-verde-950/80 via-verde-950/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          ></div>
+          <span
+            class="absolute right-2 top-2 rounded-full border border-white/10 bg-verde-950/50 px-4 py-2 text-sm/none uppercase tracking-wider text-white backdrop-blur-md"
             >Emerald</span
           >
-        </div>
-
-        <div class="grid *:col-start-1 *:row-start-1">
-          <img
-            class="size-full object-cover rounded-xl"
-            src="../img/casa3.jpg"
-            alt="Casa 3"
-          />
           <span
-            class="m-2 self-start justify-self-end uppercase text-white rounded-full bg-verde-950/60 px-4 py-2 text-sm/none"
+            class="absolute bottom-4 left-4 flex translate-y-3 items-center gap-2 text-white opacity-0 transition duration-500 ease-suave group-hover:translate-y-0 group-hover:opacity-100"
+          >
+            Reservar cabine
+            <svg
+              class="size-4 text-verde-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+
+        <a
+          href="#contato"
+          class="group relative block overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde-400"
+          data-reveal="clip"
+        >
+          <img
+            class="h-64 w-full object-cover transition duration-700 ease-suave group-hover:scale-105 sm:h-[26rem]"
+            src="../img/casa3.jpg"
+            alt="Cabine Sapphire"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-verde-950/80 via-verde-950/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          ></div>
+          <span
+            class="absolute right-2 top-2 rounded-full border border-white/10 bg-verde-950/50 px-4 py-2 text-sm/none uppercase tracking-wider text-white backdrop-blur-md"
             >Sapphire</span
           >
-        </div>
+        </a>
       </div>
     </section>
 
     <!-- Eventos  -->
-    <section id="eventos" class="mb-12 sm:mb-16 py-12 sm:py-16 bg-verde-900">
+    <section
+      id="eventos"
+      class="relative isolate mb-12 overflow-hidden bg-verde-900 py-12 sm:mb-16 sm:py-24"
+    >
+      <div
+        id="estrelas"
+        class="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute -top-64 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-full bg-verde-400/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
+
       <p
-        class="mb-4 text-center text-verde-200 uppercase tracking-widest text-sm"
+        class="mb-4 text-center text-sm uppercase tracking-widest text-verde-200"
+        data-reveal
       >
         Conecte-se com a natureza
       </p>
       <h2
-        class="mb-8 mx-auto font-serif text-balance text-center max-w-screen-md text-white text-4xl sm:text-6xl"
+        class="mx-auto mb-12 max-w-screen-md text-balance px-2 text-center font-serif text-4xl text-white sm:text-6xl"
+        data-reveal
       >
-        Cada Som, Cada Momento, Uma Nova Descoberta
+        Cada Som, Cada Momento, Uma Nova
+        <em class="text-verde-300">Descoberta</em>
       </h2>
 
       <div
-        class="overflow-x-auto px-3 snap-x snap-mandatory pb-4 grid grid-cols-[repeat(3,minmax(300px,1fr))] gap-4 sm:gap-8"
+        class="container grid snap-x snap-mandatory grid-cols-[repeat(3,minmax(280px,1fr))] gap-4 overflow-x-auto pb-4 pt-2 sm:gap-8"
+        data-stagger
       >
-        <div class="grid snap-center gap-4 bg-verde-800 p-6 sm:p-8 rounded-xl">
-          <h3 class="text-verde-300 text-2xl font-serif">Lua nova</h3>
+        <article
+          class="spotlight relative isolate grid snap-center gap-4 overflow-hidden rounded-2xl border border-white/5 bg-verde-800/80 p-6 transition duration-500 ease-suave hover:-translate-y-1 hover:border-verde-400/30 sm:p-8"
+        >
+          <h3 class="font-serif text-2xl text-verde-300">Lua nova</h3>
           <div class="text-white">
-            <p class="font-serif text-5xl">23</p>
-            <p class="text-xl">Março 2026</p>
+            <p
+              class="bg-gradient-to-br from-white to-verde-300 bg-clip-text font-serif text-6xl/none text-transparent sm:text-7xl/none"
+            >
+              23
+            </p>
+            <p class="mt-2 text-xl">Março 2026</p>
           </div>
-          <p class="text-gray-300 text-balance">
+          <p class="text-balance text-gray-300">
             Melhor período para observação astronômica. O céu estará claro e as
             estrelas mais visíveis.
           </p>
-          <a
-            href="#contato"
-            class="justify-self-start self-end bg-verde-400 text-verde-900 p-2 px-4 inline-block rounded-full"
+          <a href="#contato" class="btn self-end justify-self-start"
             >Reservar 23/03/2026</a
           >
-        </div>
+        </article>
 
-        <div class="grid snap-center gap-4 bg-verde-800 p-6 sm:p-8 rounded-xl">
-          <h3 class="text-verde-300 text-2xl font-serif">Aurora Boreal</h3>
+        <article
+          class="spotlight relative isolate grid snap-center gap-4 overflow-hidden rounded-2xl border border-white/5 bg-verde-800/80 p-6 transition duration-500 ease-suave hover:-translate-y-1 hover:border-verde-400/30 sm:p-8"
+        >
+          <h3 class="font-serif text-2xl text-verde-300">Aurora Boreal</h3>
           <div class="text-white">
-            <p class="font-serif text-5xl">17</p>
-            <p class="text-xl">Abril 2026</p>
+            <p
+              class="bg-gradient-to-br from-white to-verde-300 bg-clip-text font-serif text-6xl/none text-transparent sm:text-7xl/none"
+            >
+              17
+            </p>
+            <p class="mt-2 text-xl">Abril 2026</p>
           </div>
-          <p class="text-gray-300 text-balance">
+          <p class="text-balance text-gray-300">
             Melhor período para observação da Aurora Boreal. O céu estará claro
             e as auroras mais visíveis.
           </p>
-          <a
-            href="#contato"
-            class="justify-self-start self-end bg-verde-400 text-verde-900 p-2 px-4 inline-block rounded-full"
+          <a href="#contato" class="btn self-end justify-self-start"
             >Reservar 17/04/2026</a
           >
-        </div>
+        </article>
 
-        <div class="grid snap-center gap-4 bg-verde-800 p-6 sm:p-8 rounded-xl">
-          <h3 class="text-verde-300 text-2xl font-serif">Chuva de Meteoros</h3>
+        <article
+          class="spotlight relative isolate grid snap-center gap-4 overflow-hidden rounded-2xl border border-white/5 bg-verde-800/80 p-6 transition duration-500 ease-suave hover:-translate-y-1 hover:border-verde-400/30 sm:p-8"
+        >
+          <h3 class="font-serif text-2xl text-verde-300">Chuva de Meteoros</h3>
           <div class="text-white">
-            <p class="font-serif text-5xl">06</p>
-            <p class="text-xl">Dezembro 2026</p>
+            <p
+              class="bg-gradient-to-br from-white to-verde-300 bg-clip-text font-serif text-6xl/none text-transparent sm:text-7xl/none"
+            >
+              06
+            </p>
+            <p class="mt-2 text-xl">Dezembro 2026</p>
           </div>
-          <p class="text-gray-300 text-balance">
+          <p class="text-balance text-gray-300">
             Melhor período para observação da Chuva de Meteoros. O céu estará
             claro e os meteoros mais visíveis.
           </p>
-          <a
-            href="#contato"
-            class="justify-self-start self-end bg-verde-400 text-verde-900 p-2 px-4 inline-block rounded-full"
+          <a href="#contato" class="btn self-end justify-self-start"
             >Reservar 06/12/2026</a
           >
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- Experiências -->
     <section
       id="experiencias"
-      class="container gap-8 mb-12 sm:mb-16 grid sm:grid-cols-2"
+      class="container mb-12 grid gap-8 sm:mb-16 sm:grid-cols-2"
     >
-      <div class="bg-verde-900 p-6 sm:p-8 rounded-xl">
-        <p class="mb-4 text-verde-200 uppercase tracking-widest text-sm">
+      <div class="rounded-2xl bg-verde-900 p-6 sm:p-8" data-reveal>
+        <p class="mb-4 text-sm uppercase tracking-widest text-verde-200">
           Experiências Únicas
         </p>
         <h2
-          class="mb-8 font-serif text-balance text-white text-3xl sm:text-4xl lg:text-5xl capitalize"
+          class="mb-8 text-balance font-serif text-3xl capitalize text-white sm:text-4xl lg:text-5xl"
         >
-          Escolha sua próxima aventura
+          Escolha sua próxima <em class="text-verde-300">aventura</em>
         </h2>
-        <h3
-          class="text-white text-xl flex items-center gap-4 before:h-0.5 before:w-6 before:bg-verde-400 hover:before:w-10 before:transition-[width]"
-        >
-          Observação Noturna
-        </h3>
-        <p class="mb-8 text-balance text-gray-400 pl-10">
-          Explore a vida selvagem durante a noite com nossa experiência
-          exclusiva de observação noturna.
-        </p>
-        <h3
-          class="text-white text-xl flex items-center gap-4 before:h-0.5 before:w-6 before:bg-verde-400 hover:before:w-10 before:transition-[width]"
-        >
-          Vida Selvagem
-        </h3>
-        <p class="mb-8 text-balance text-gray-400 pl-10">
-          Observe a vida selvagem em seu habitat natural com nossa experiência
-          de observação guiada.
-        </p>
-        <h3
-          class="text-white text-xl flex items-center gap-4 before:h-0.5 before:w-6 before:bg-verde-400 hover:before:w-10 before:transition-[width]"
-        >
-          Canoagem
-        </h3>
-        <p class="mb-8 text-balance text-gray-400 pl-10">
-          Conquiste novos horizontes com nossa experiência de canoagem pelas
-          águas cristalinas.
-        </p>
-      </div>
 
-      <div class="grid grid-cols-2 gap-4">
-        <div class="group relative cursor-pointer overflow-hidden rounded-xl">
-          <img
-            class="size-full object-cover transition-transform group-hover:scale-110"
-            src="../img/canoagem.jpg"
-            alt=""
-          />
-
-          <div
-            class="absolute flex items-end p-4 inset-0 bg-gradient-to-t from-verde-950/80 opacity-0 transition-opacity group-hover:opacity-100"
+        <div class="group/exp cursor-default" data-exp="noturna">
+          <h3
+            class="flex items-center gap-4 text-xl text-white transition-colors duration-300 before:h-0.5 before:w-6 before:bg-verde-400 before:transition-[width] before:duration-300 group-hover/exp:text-verde-300 group-hover/exp:before:w-10"
           >
-            <span class="text-white">Canoagem</span>
-          </div>
+            Observação Noturna
+          </h3>
+          <p class="mb-8 text-balance pl-10 text-gray-400">
+            Explore a vida selvagem durante a noite com nossa experiência
+            exclusiva de observação noturna.
+          </p>
         </div>
 
-        <div
-          class="group row-span-2 relative cursor-pointer overflow-hidden rounded-xl"
+        <div class="group/exp cursor-default" data-exp="selvagem">
+          <h3
+            class="flex items-center gap-4 text-xl text-white transition-colors duration-300 before:h-0.5 before:w-6 before:bg-verde-400 before:transition-[width] before:duration-300 group-hover/exp:text-verde-300 group-hover/exp:before:w-10"
+          >
+            Vida Selvagem
+          </h3>
+          <p class="mb-8 text-balance pl-10 text-gray-400">
+            Observe a vida selvagem em seu habitat natural com nossa experiência
+            de observação guiada.
+          </p>
+        </div>
+
+        <div class="group/exp cursor-default" data-exp="canoagem">
+          <h3
+            class="flex items-center gap-4 text-xl text-white transition-colors duration-300 before:h-0.5 before:w-6 before:bg-verde-400 before:transition-[width] before:duration-300 group-hover/exp:text-verde-300 group-hover/exp:before:w-10"
+          >
+            Canoagem
+          </h3>
+          <p class="mb-8 text-balance pl-10 text-gray-400">
+            Conquiste novos horizontes com nossa experiência de canoagem pelas
+            águas cristalinas.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4" data-stagger>
+        <figure
+          class="group relative overflow-hidden rounded-xl"
+          data-exp-foto="canoagem"
+          data-reveal="clip"
         >
           <img
-            class="size-full object-cover transition-transform group-hover:scale-110"
+            class="size-full object-cover transition duration-700 ease-suave group-hover:scale-110 group-[.ativo]:scale-110"
+            src="../img/canoagem.jpg"
+            alt="Canoagem"
+          />
+          <figcaption
+            class="absolute inset-0 flex items-end bg-gradient-to-t from-verde-950/80 via-transparent p-4 text-white transition-opacity duration-500 lg:opacity-0 lg:group-hover:opacity-100 lg:group-[.ativo]:opacity-100"
+          >
+            Canoagem
+          </figcaption>
+        </figure>
+
+        <figure
+          class="group relative row-span-2 overflow-hidden rounded-xl"
+          data-exp-foto="noturna"
+          data-reveal="clip"
+        >
+          <img
+            class="size-full object-cover transition duration-700 ease-suave group-hover:scale-110 group-[.ativo]:scale-110"
             src="../img/observacao-noturna.jpg"
             alt="Observação Noturna"
           />
-
-          <div
-            class="absolute flex items-end p-4 inset-0 bg-gradient-to-t from-verde-950/80 opacity-0 transition-opacity group-hover:opacity-100"
+          <figcaption
+            class="absolute inset-0 flex items-end bg-gradient-to-t from-verde-950/80 via-transparent p-4 text-white transition-opacity duration-500 lg:opacity-0 lg:group-hover:opacity-100 lg:group-[.ativo]:opacity-100"
           >
-            <span class="text-white">Observação Noturna</span>
-          </div>
-        </div>
+            Observação Noturna
+          </figcaption>
+        </figure>
 
-        <div class="group relative cursor-pointer overflow-hidden rounded-xl">
+        <figure
+          class="group relative overflow-hidden rounded-xl"
+          data-exp-foto="selvagem"
+          data-reveal="clip"
+        >
           <img
-            class="size-full object-cover transition-transform group-hover:scale-110"
+            class="size-full object-cover transition duration-700 ease-suave group-hover:scale-110 group-[.ativo]:scale-110"
             src="../img/vida-selvagem.jpg"
             alt="Vida Selvagem"
           />
-
-          <div
-            class="absolute flex items-end p-4 inset-0 bg-gradient-to-t from-verde-950/80 opacity-0 transition-opacity group-hover:opacity-100"
+          <figcaption
+            class="absolute inset-0 flex items-end bg-gradient-to-t from-verde-950/80 via-transparent p-4 text-white transition-opacity duration-500 lg:opacity-0 lg:group-hover:opacity-100 lg:group-[.ativo]:opacity-100"
           >
-            <span class="text-white">Vida Selvagem</span>
-          </div>
-        </div>
+            Vida Selvagem
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- Ciclo Natural -->
     <section
-      class="container bg-[url('../img/padrao.svg')] bg-contain bg-center bg-no-repeat mb-12 sm:mb-16 sm:py-16"
+      class="container mb-12 bg-[url('../img/padrao.svg')] bg-contain bg-center bg-no-repeat sm:mb-16 sm:py-16"
     >
       <p
-        class="mb-4 text-center text-verde-200 uppercase tracking-widest text-sm"
+        class="mb-4 text-center text-sm uppercase tracking-widest text-verde-200"
+        data-reveal
       >
         Ciclo Natural
       </p>
       <h2
-        class="mb-8 mx-auto font-serif text-balance text-center max-w-screen-md text-white text-4xl sm:text-6xl"
+        class="mx-auto mb-12 max-w-screen-md text-balance text-center font-serif text-4xl text-white sm:text-6xl"
+        data-reveal
       >
-        Ritmo da Floresta
+        Ritmo da <em class="text-verde-300">Floresta</em>
       </h2>
 
-      <div class="flex flex-col gap-4 sm:flex-row sm:gap-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:gap-8" data-stagger>
         <div
-          class="grid flex-1 gap-4 bg-verde-900 p-6 sm:p8 rounded-xl transition-transform sm:hover:-translate-y-2"
+          class="group relative grid flex-1 gap-4 rounded-2xl border border-white/5 bg-verde-900 p-6 transition duration-500 ease-suave hover:border-verde-400/30 hover:shadow-glow-soft data-[agora]:border-verde-400/40 sm:p-8 sm:hover:-translate-y-2"
+          data-inicio="05:40"
+          data-fim="07:00"
         >
-          <div
-            class="bg-verde-400 rounded-full size-10 flex items-center justify-center"
+          <span
+            class="absolute right-4 top-4 hidden items-center gap-2 rounded-full bg-verde-400/10 px-3 py-1 text-xs uppercase tracking-widest text-verde-300 group-data-[agora]:flex"
           >
-            <img src="../img/manha.svg" alt="" />
+            <span
+              class="size-1.5 rounded-full bg-verde-400 motion-safe:animate-pulse"
+            ></span>
+            <span data-rotulo>Agora</span>
+          </span>
+          <div
+            class="flex size-12 items-center justify-center rounded-full bg-verde-400 transition duration-500 ease-suave group-hover:scale-110 group-hover:shadow-glow"
+          >
+            <img
+              class="transition-transform duration-700 ease-suave group-hover:rotate-[20deg]"
+              src="../img/manha.svg"
+              alt=""
+            />
           </div>
           <h3 class="font-serif text-2xl text-white">Amanhecer</h3>
           <p class="text-gray-400">
@@ -416,12 +618,26 @@
         </div>
 
         <div
-          class="grid flex-1 gap-4 bg-verde-900 p-6 sm:p8 rounded-xl transition-transform sm:translate-y-16 sm:hover:translate-y-12"
+          class="group relative grid flex-1 gap-4 rounded-2xl border border-white/5 bg-verde-900 p-6 transition duration-500 ease-suave hover:border-verde-400/30 hover:shadow-glow-soft data-[agora]:border-verde-400/40 sm:translate-y-16 sm:p-8 sm:hover:translate-y-12"
+          data-inicio="12:00"
+          data-fim="13:30"
         >
-          <div
-            class="bg-verde-400 rounded-full size-10 flex items-center justify-center"
+          <span
+            class="absolute right-4 top-4 hidden items-center gap-2 rounded-full bg-verde-400/10 px-3 py-1 text-xs uppercase tracking-widest text-verde-300 group-data-[agora]:flex"
           >
-            <img src="../img/dia.svg" alt="" />
+            <span
+              class="size-1.5 rounded-full bg-verde-400 motion-safe:animate-pulse"
+            ></span>
+            <span data-rotulo>Agora</span>
+          </span>
+          <div
+            class="flex size-12 items-center justify-center rounded-full bg-verde-400 transition duration-500 ease-suave group-hover:scale-110 group-hover:shadow-glow"
+          >
+            <img
+              class="transition-transform duration-700 ease-suave group-hover:rotate-[20deg]"
+              src="../img/dia.svg"
+              alt=""
+            />
           </div>
           <h3 class="font-serif text-2xl text-white">Meio-dia</h3>
           <p class="text-gray-400">
@@ -432,12 +648,26 @@
         </div>
 
         <div
-          class="grid flex-1 gap-4 bg-verde-900 p-6 sm:p8 rounded-xl transition-transform sm:hover:-translate-y-2"
+          class="group relative grid flex-1 gap-4 rounded-2xl border border-white/5 bg-verde-900 p-6 transition duration-500 ease-suave hover:border-verde-400/30 hover:shadow-glow-soft data-[agora]:border-verde-400/40 sm:p-8 sm:hover:-translate-y-2"
+          data-inicio="17:00"
+          data-fim="18:30"
         >
-          <div
-            class="bg-verde-400 rounded-full size-10 flex items-center justify-center"
+          <span
+            class="absolute right-4 top-4 hidden items-center gap-2 rounded-full bg-verde-400/10 px-3 py-1 text-xs uppercase tracking-widest text-verde-300 group-data-[agora]:flex"
           >
-            <img src="../img/noite.svg" alt="" />
+            <span
+              class="size-1.5 rounded-full bg-verde-400 motion-safe:animate-pulse"
+            ></span>
+            <span data-rotulo>Agora</span>
+          </span>
+          <div
+            class="flex size-12 items-center justify-center rounded-full bg-verde-400 transition duration-500 ease-suave group-hover:scale-110 group-hover:shadow-glow"
+          >
+            <img
+              class="transition-transform duration-700 ease-suave group-hover:rotate-[20deg]"
+              src="../img/noite.svg"
+              alt=""
+            />
           </div>
           <h3 class="font-serif text-2xl text-white">Anoitecer</h3>
           <p class="text-gray-400">
@@ -452,65 +682,65 @@
     <!-- Contato -->
     <section
       id="contato"
-      class="container mb-12 sm:mb-16 grid lg:grid-cols-2 gap-8"
+      class="container mb-12 grid gap-8 sm:mb-16 lg:grid-cols-2"
     >
-      <div class="grid gap-4">
-        <h1 class="font-serif text-4xl text-verde-300 mb-4">Nossos Contatos</h1>
-        <p class="text-gray-200 text-balance">
+      <div class="grid content-start gap-4" data-reveal>
+        <h2 class="mb-4 font-serif text-4xl text-verde-300 sm:text-5xl">
+          Nossos Contatos
+        </h2>
+        <p class="text-balance text-gray-200">
           Tem interesse em passar uma temporada com a gente na Forest? Entre em
           contato com a gente por telefone ou email.
         </p>
-        <div>
-          <div>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span>
-            <h2 class="mb-2 text-2xl text-verde-300 font-serif">Base</h2>
-            <p class="text-gray-300">
+        <ul class="mt-4 grid gap-6" data-stagger>
+          <li class="group/c">
+            <h3
+              class="mb-1 flex items-center gap-3 font-serif text-2xl text-verde-300 before:h-0.5 before:w-6 before:bg-verde-400 before:transition-[width] before:duration-300 group-hover/c:before:w-10"
+            >
+              Base
+            </h3>
+            <p class="pl-9 text-gray-300">
               Rua da Mata, 123 - Floresta Nacional - SC
             </p>
-          </div>
-
-          <div>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span>
-            <h2 class="mb-2 text-2xl text-verde-300 font-serif">Email</h2>
-            <p class="text-gray-300">contato@forest.com.br</p>
-          </div>
-
-          <div>
-            <span class="h-0.5 w-6 bg-verde-400 inline-block"></span>
-            <h2 class="mb-2 text-2xl text-verde-300 font-serif">Telefone</h2>
-            <p class="text-gray-300">(12) 3456-7890</p>
-          </div>
-        </div>
+          </li>
+          <li class="group/c">
+            <h3
+              class="mb-1 flex items-center gap-3 font-serif text-2xl text-verde-300 before:h-0.5 before:w-6 before:bg-verde-400 before:transition-[width] before:duration-300 group-hover/c:before:w-10"
+            >
+              Email
+            </h3>
+            <p class="pl-9 text-gray-300">contato@forest.com.br</p>
+          </li>
+          <li class="group/c">
+            <h3
+              class="mb-1 flex items-center gap-3 font-serif text-2xl text-verde-300 before:h-0.5 before:w-6 before:bg-verde-400 before:transition-[width] before:duration-300 group-hover/c:before:w-10"
+            >
+              Telefone
+            </h3>
+            <p class="pl-9 text-gray-300">(12) 3456-7890</p>
+          </li>
+        </ul>
       </div>
 
       <form
-        class="grid gap-4 rounded-xl bg-verde-900 shadow-2xl p-4 lg:p-8"
+        class="grid gap-4 rounded-2xl border border-white/5 bg-verde-900 p-4 shadow-2xl lg:p-8"
         action=""
+        data-reveal
       >
         <div class="grid gap-1">
           <label class="text-white" for="nome">Nome</label>
-          <input
-            class="bg-verde-800 border-verde-800 text-white p-2 rounded-md border-2 focus:outline-none focus:ring-2 focus:ring-verde-400 focus:border-verde-900"
-            type="text"
-            id="nome"
-            name="nome"
-          />
+          <input class="campo" type="text" id="nome" name="nome" />
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <div class="grid gap-1">
             <label class="text-white" for="email">Email</label>
-            <input
-              class="bg-verde-800 border-verde-800 text-white p-2 rounded-md border-2 focus:outline-none focus:ring-2 focus:ring-verde-400 focus:border-verde-900"
-              type="email"
-              id="email"
-              name="email"
-            />
+            <input class="campo" type="email" id="email" name="email" />
           </div>
           <div class="grid gap-1">
             <label class="text-white" for="telefone">Telefone</label>
             <input
-              class="bg-verde-800 border-verde-800 text-white p-2 rounded-md border-2 focus:outline-none focus:ring-2 focus:ring-verde-400 focus:border-verde-900 placeholder:text-verde-900"
+              class="campo"
               type="tel"
               id="telefone"
               name="telefone"
@@ -522,47 +752,96 @@
           <label class="text-white" for="mensagem">Mensagem</label>
           <textarea
             rows="5"
-            class="bg-verde-800 border-verde-800 text-white p-2 rounded-md border-2 focus:outline-none focus:ring-2 focus:ring-verde-400 focus:border-verde-900 placeholder:text-verde-900 resize-none"
+            class="campo resize-none"
             id="mensagem"
             name="mensagem"
             placeholder="Escreva sua mensagem aqui..."
-            type="text"
           ></textarea>
         </div>
-        <button
-          class="bg-verde-400 text-verde-900 py-2 px-4 inline-block rounded-full"
-        >
+        <button class="btn group">
           Enviar Mensagem
+          <svg
+            class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </button>
       </form>
     </section>
 
     <!-- Parceiros -->
-    <section class="container mb-12 sm:mb-16">
-      <ul
-        class="flex flex-col items-center py-4 max-sm:divide-y-2 max-sm:divide-verde-900 *:p-4 sm:flex-row sm:gap-8 sm:border-b-2 sm:border-t-2 border-verde-900 sm:py-8 *:*:max-h-8 sm:justify-center"
+    <section class="container mb-12 sm:mb-16" aria-label="Parceiros">
+      <div
+        class="overflow-hidden border-y-2 border-verde-900 py-6 [-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:py-8"
       >
-        <li><img src="../img/parceiros/caravan.svg" alt="" /></li>
-        <li><img src="../img/parceiros/dogs.svg" alt="" /></li>
-        <li><img src="../img/parceiros/wildbeast.svg" alt="" /></li>
-        <li><img src="../img/parceiros/lescone.svg" alt="" /></li>
-        <li><img src="../img/parceiros/surfbot.svg" alt="" /></li>
-      </ul>
+        <ul
+          id="parceiros"
+          class="mx-auto flex w-max items-center hover:[animation-play-state:paused] *:px-6 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center sm:*:px-10"
+        >
+          <li>
+            <img
+              class="h-8 w-auto opacity-70 transition-opacity duration-300 hover:opacity-100"
+              src="../img/parceiros/caravan.svg"
+              alt="Caravan"
+            />
+          </li>
+          <li>
+            <img
+              class="h-8 w-auto opacity-70 transition-opacity duration-300 hover:opacity-100"
+              src="../img/parceiros/dogs.svg"
+              alt="Dogs"
+            />
+          </li>
+          <li>
+            <img
+              class="h-8 w-auto opacity-70 transition-opacity duration-300 hover:opacity-100"
+              src="../img/parceiros/wildbeast.svg"
+              alt="Wildbeast"
+            />
+          </li>
+          <li>
+            <img
+              class="h-8 w-auto opacity-70 transition-opacity duration-300 hover:opacity-100"
+              src="../img/parceiros/lescone.svg"
+              alt="LeScone"
+            />
+          </li>
+          <li>
+            <img
+              class="h-8 w-auto opacity-70 transition-opacity duration-300 hover:opacity-100"
+              src="../img/parceiros/surfbot.svg"
+              alt="Surfbot"
+            />
+          </li>
+        </ul>
+      </div>
     </section>
 
     <footer class="container pb-8">
       <div
-        class="bg-verde-900 grid gap-8 lg:grid-cols-2 mb-8 rounded-2xl p-6 sm:p-12"
+        class="relative isolate mb-8 grid gap-8 overflow-hidden rounded-2xl bg-verde-900 p-6 sm:p-12 lg:grid-cols-2"
+        data-reveal
       >
+        <div
+          class="pointer-events-none absolute -bottom-40 -right-24 -z-10 size-96 rounded-full bg-verde-400/10 blur-3xl"
+          aria-hidden="true"
+        ></div>
         <div class="flex gap-12 max-sm:flex-col max-sm:gap-4">
           <div>
-            <h3 class="text-white font-serif text-xl mb-4">Endereço</h3>
+            <h3 class="mb-4 font-serif text-xl text-white">Endereço</h3>
             <p class="text-gray-400">
               Rua da Mata, 123<br />Floresta Nacional<br />Santa Catarina, SC
             </p>
           </div>
           <div>
-            <h3 class="text-white font-serif text-xl mb-4">Contato</h3>
+            <h3 class="mb-4 font-serif text-xl text-white">Contato</h3>
             <p class="text-gray-400">
               contato@forest.com.br<br />+55 (12) 3456-7890
             </p>
@@ -575,47 +854,27 @@
       </div>
 
       <div
-        class="text-gray-400 flex items-center justify-between gap-8 text-sm max-sm:flex-col-reverse"
+        class="flex items-center justify-between gap-8 text-sm text-gray-400 max-sm:flex-col-reverse"
       >
-        <p>₢ 2024 Forest. Todos os direitos reservados.</p>
+        <p>© <span id="ano">2026</span> Forest. Todos os direitos reservados.</p>
         <ul class="flex gap-8">
-          <li><a class="hover:text-verde-300" href="#">Instagram</a></li>
-          <li><a class="hover:text-verde-300" href="#">LinkedIn</a></li>
-          <li><a class="hover:text-verde-300" href="#">Twitter</a></li>
+          <li>
+            <a class="transition-colors hover:text-verde-300" href="#"
+              >Instagram</a
+            >
+          </li>
+          <li>
+            <a class="transition-colors hover:text-verde-300" href="#"
+              >LinkedIn</a
+            >
+          </li>
+          <li>
+            <a class="transition-colors hover:text-verde-300" href="#"
+              >Twitter</a
+            >
+          </li>
         </ul>
       </div>
     </footer>
-
-    <script>
-      const video = document.getElementById("video");
-      const temperatura = document.getElementById("temperatura");
-      const tempo = document.getElementById("tempo");
-      const dia = document.getElementById("dia");
-
-      const random = Math.floor(Math.random() * 10) + 20;
-      temperatura.innerText = `${random}°`;
-      tempo.innerText = random > 25 ? "🌤️" : `🌧️ ${random + 5}%`;
-
-      const date = new Date();
-      dia.innerText = date
-        .toLocaleDateString("pt-BR", { weekday: "long" })
-        .replace("-feira", "");
-
-      video.src =
-        random > 25 ? "../img/video_sol.mp4" : "../img/video_chuva.mp4";
-
-      const mobileButton = document.getElementById("mobile-button");
-      const mobileMenu = document.getElementById("mobile-menu");
-
-      mobileButton.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-        mobileMenu.classList.toggle("flex");
-      });
-
-      mobileMenu.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        mobileMenu.classList.remove("flex");
-      });
-    </script>
   </body>
 </html>
