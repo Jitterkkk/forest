@@ -54,11 +54,30 @@ A proposta é unir **tecnologia, design e natureza**, oferecendo uma experiênci
 
 ```text
 forest/
-├── index.html
-├── assets/
-│   ├── images/
-│   └── icons/
-├── css/
-│   └── output.css
-└── js/
-    └── script.js
+├── src/
+│   ├── index.html
+│   ├── input.css      ← Tailwind + componentes (.btn, .nav-link, .campo...)
+│   ├── output.css     ← gerado pelo Tailwind (não vai pro Git)
+│   └── script.js      ← animações e interações
+├── img/
+├── build.js           ← monta a pasta dist/ para o deploy
+├── tailwind.config.js
+└── vercel.json
+```
+
+---
+
+## 🚀 Como Rodar
+
+```bash
+npm install
+npm run dev     # gera o src/output.css enquanto você edita
+```
+
+Depois é só abrir o `src/index.html` no navegador.
+
+Para gerar a versão de produção em `dist/` (é o que a Vercel roda):
+
+```bash
+npm run build
+```
